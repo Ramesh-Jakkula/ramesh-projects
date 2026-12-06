@@ -1,0 +1,78 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# ===== FULL DOCKER (docker compose up -d): scrape by container name =====
+scrape_configs:
+  - job_name: api-gateway
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["api-gateway:8080"]
+
+  - job_name: user-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["user-service:8081"]
+
+  - job_name: post-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["post-service:8082"]
+
+  - job_name: feed-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["feed-service:8083"]
+
+  - job_name: notification-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["notification-service:8084"]
+
+  - job_name: config-server
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["config-server:8888"]
+
+  - job_name: service-registry
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["service-registry:8761"]
+
+
+# ===== LOCAL (apps in IntelliJ): comment the block above, uncomment this one =====
+#scrape_configs:
+#  - job_name: api-gateway
+#    metrics_path: /actuator/prometheus
+#    static_configs:
+#      - targets: ["host.docker.internal:8080"]
+#
+#  - job_name: user-service
+#    metrics_path: /actuator/prometheus
+#    static_configs:
+#      - targets: ["host.docker.internal:8081"]
+#
+#  - job_name: post-service
+#    metrics_path: /actuator/prometheus
+#    static_configs:
+#      - targets: ["host.docker.internal:8082"]
+#
+#  - job_name: feed-service
+#    metrics_path: /actuator/prometheus
+#    static_configs:
+#      - targets: ["host.docker.internal:8083"]
+#
+#  - job_name: notification-service
+#    metrics_path: /actuator/prometheus
+#    static_configs:
+#      - targets: ["host.docker.internal:8084"]
+#
+#  - job_name: config-server
+#    metrics_path: /actuator/prometheus
+#    static_configs:
+#      - targets: ["host.docker.internal:8888"]
+#
+#  - job_name: service-registry
+#    metrics_path: /actuator/prometheus
+#    static_configs:
+#      - targets: ["host.docker.internal:8761"]
